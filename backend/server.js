@@ -7,6 +7,7 @@ import crypto from "crypto";
 import dotenv from "dotenv";
 import productRoutes from "./routes/productRoutes.js"
 import homeSectionRoutes from "./routes/homeSectionRoutes.js"
+import authRoutes from "./routes/authRoutes.js";
 
 dotenv.config();
 
@@ -17,6 +18,7 @@ app.use(cors());
 app.use(express.json());
 app.use("/api/products", productRoutes);
 app.use("/api/home-sections", homeSectionRoutes);
+app.use("/api/auth", authRoutes);
 
 
 

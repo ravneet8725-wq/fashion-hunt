@@ -1,8 +1,7 @@
 import React, { useState, useEffect } from "react";
 import { ShoppingBag, X } from "lucide-react";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { useCart } from "./context/UseCart";
-import { useNavigate } from "react-router-dom";
 
 function Header() {
   const [menuOpen, setMenuOpen] = useState(false);
@@ -20,6 +19,19 @@ function Header() {
   useEffect(() => {
     document.body.style.overflow = isOpen ? "hidden" : "";
   }, [isOpen]);
+
+  let authUser = null;
+  try {
+    const authData = localStorage.getItem("auth");
+    authUser = authData ? JSON.parse(authData).user : null;
+  } catch {
+    authUser = null;
+  }
+
+  const handleLogout = () => {
+    localStorage.removeItem("auth");
+    navigate("/login");
+  };
 
   const total = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
 
@@ -56,17 +68,45 @@ function Header() {
               <Link to="/">Fashion Hunt</Link>
             </div>
 
-            {/* CART ICON */}
-            <div
-              className="ml-auto cursor-pointer relative"
-              onClick={() => setIsOpen(true)}
-            >
-              <ShoppingBag size={24} className="cursor-pointer" />
-              {cart.length > 0 && (
-                <span className="absolute -top-2 -right-2 bg-black text-white text-xs w-5 h-5 flex items-center justify-center rounded-full">
-                  {cart.length}
-                </span>
+            {/* RIGHT ACTIONS */}
+            <div className="ml-auto flex items-center gap-2">
+              {authUser ? (
+                <>
+                  <span className="hidden sm:inline text-xs px-3 py-1 rounded-full bg-gray-100 border border-gray-200">
+                    Hi, {authUser.name}
+                  </span>
+                  <button
+                    className="text-xs px-3 py-1 rounded-full border border-black hover:bg-black hover:text-white transition"
+                    onClick={handleLogout}
+                  >
+                    Logout
+                  </button>
+                </>
+              ) : (
+                <>
+                  <Link
+                    to="/login"
+                    className="text-xs px-3 py-1 rounded-full border border-gray-300 hover:border-black transition"
+                  >
+                    Login
+                  </Link>
+                  <Link
+                    to="/signup"
+                    className="text-xs px-3 py-1 rounded-full bg-black text-white hover:opacity-90 transition"
+                  >
+                    Sign Up
+                  </Link>
+                </>
               )}
+
+              <div className="cursor-pointer relative" onClick={() => setIsOpen(true)}>
+                <ShoppingBag size={24} className="cursor-pointer" />
+                {cart.length > 0 && (
+                  <span className="absolute -top-2 -right-2 bg-black text-white text-xs w-5 h-5 flex items-center justify-center rounded-full">
+                    {cart.length}
+                  </span>
+                )}
+              </div>
             </div>
           </div>
 
@@ -91,6 +131,36 @@ function Header() {
                   <span>+</span>
                 </Link>
               ))}
+              {authUser ? (
+                <button
+                  onClick={() => {
+                    setMenuOpen(false);
+                    handleLogout();
+                  }}
+                  className="text-left text-2xl font-serif"
+                >
+                  Logout
+                </button>
+              ) : (
+                <>
+                  <Link
+                    to="/login"
+                    onClick={() => setMenuOpen(false)}
+                    className="flex justify-between text-2xl font-serif cursor-pointer"
+                  >
+                    <span>Login</span>
+                    <span>+</span>
+                  </Link>
+                  <Link
+                    to="/signup"
+                    onClick={() => setMenuOpen(false)}
+                    className="flex justify-between text-2xl font-serif cursor-pointer"
+                  >
+                    <span>Sign Up</span>
+                    <span>+</span>
+                  </Link>
+                </>
+              )}
             </div>
           </div>
         </div>

@@ -8,6 +8,8 @@
   import Child from "./Child/Child";
   import ProductPage from "./pages/ProductPage";
   import Checkout from "./pages/Checkout";
+  import Login from "./pages/Login";
+  import Signup from "./pages/Signup";
   import ScrollToTop from "./components/ScrollToTop";
 
   function App() {
@@ -25,6 +27,8 @@
           <Route path="/child" element={<Child />} />
           <Route path="/checkout" element={<Checkout />} />
           <Route path="/product/:id" element={<ProductPage />} />
+          <Route path="/login" element={<Login />} />
+          <Route path="/signup" element={<Signup />} />
           </Routes>
 
         <Footer />
